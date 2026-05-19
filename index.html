@@ -1184,5 +1184,146 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 </script>
 
+<!-- CHATBOT LEAD CAPTURE -->
+<style>
+.chatbot-container{position:fixed;bottom:100px;right:30px;z-index:998}
+.chatbot-toggle{width:60px;height:60px;background:linear-gradient(135deg,var(--accent),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;box-shadow:0 5px 25px rgba(233,69,96,.4);transition:transform .3s;border:none;color:#fff}
+.chatbot-toggle:hover{transform:scale(1.1)}
+.chatbot-window{position:absolute;bottom:75px;right:0;width:360px;max-height:500px;background:var(--card);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.5);display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.chatbot-window.open{display:flex}
+.chatbot-header{background:linear-gradient(135deg,var(--accent),var(--gold));padding:20px;color:#fff}
+.chatbot-header h4{font-size:1.1rem;margin-bottom:3px}
+.chatbot-header p{font-size:.8rem;opacity:.9}
+.chatbot-messages{flex:1;padding:20px;overflow-y:auto;max-height:300px;min-height:200px}
+.chat-message{margin-bottom:15px;display:flex;flex-direction:column}
+.chat-message.bot{align-items:flex-start}
+.chat-message.user{align-items:flex-end}
+.chat-bubble{max-width:85%;padding:12px 16px;border-radius:16px;font-size:.9rem;line-height:1.4}
+.chat-message.bot .chat-bubble{background:rgba(255,255,255,.08);color:var(--text);border-bottom-left-radius:4px}
+.chat-message.user .chat-bubble{background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.chat-quick-replies{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.quick-reply{background:rgba(233,69,96,.15);color:var(--accent);border:1px solid rgba(233,69,96,.3);padding:8px 14px;border-radius:20px;font-size:.8rem;cursor:pointer;transition:all .2s}
+.quick-reply:hover{background:var(--accent);color:#fff}
+.chatbot-input{padding:15px 20px;border-top:1px solid rgba(255,255,255,.05);display:flex;gap:10px}
+.chatbot-input input{flex:1;padding:12px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:25px;color:var(--text);font-size:.9rem;outline:none}
+.chatbot-input input:focus{border-color:var(--accent)}
+.chatbot-input button{width:44px;height:44px;background:var(--accent);border:none;border-radius:50%;color:#fff;font-size:1.2rem;cursor:pointer;transition:background .3s;flex-shrink:0}
+.chatbot-input button:hover{background:#d63851}
+.chat-lead-form{padding:15px 20px;border-top:1px solid rgba(255,255,255,.05);display:none}
+.chat-lead-form.active{display:block}
+.chat-lead-form input{width:100%;padding:10px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:var(--text);font-size:.85rem;margin-bottom:8px;outline:none}
+.chat-lead-form input:focus{border-color:var(--accent)}
+.chat-lead-form button{width:100%;padding:12px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer}
+.chat-lead-form button:hover{background:#d63851}
+.chat-success{text-align:center;padding:20px;display:none}
+.chat-success.show{display:block}
+.chat-success-icon{font-size:3rem;margin-bottom:10px}
+.chat-success h4{color:var(--gold);margin-bottom:5px}
+.chat-success p{color:var(--text-dim);font-size:.85rem}
+@media(max-width:480px){.chatbot-window{width:calc(100vw - 60px);right:-10px}.chatbot-container{right:20px;bottom:90px}}
+</style>
+
+<div class="chatbot-container" id="chatbotContainer">
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header">
+      <h4>🤖 Asistente Agencia 360</h4>
+      <p>Te ayudo a encontrar tu auto o vender el tuyo</p>
+    </div>
+    <div class="chatbot-messages" id="chatMessages">
+      <div class="chat-message bot">
+        <div class="chat-bubble">¡Hola! 👋 Bienvenido a Agencia 360. ¿En qué te puedo ayudar?</div>
+        <div class="chat-quick-replies">
+          <button class="quick-reply" onclick="chatQuickReply('comprar')">🚗 Quiero comprar un auto</button>
+          <button class="quick-reply" onclick="chatQuickReply('vender')">💰 Quiero vender mi auto</button>
+          <button class="quick-reply" onclick="chatQuickReply('info')">ℹ️ Más información</button>
+        </div>
+      </div>
+    </div>
+    <div class="chat-lead-form" id="leadForm">
+      <input type="text" id="leadName" placeholder="Tu nombre">
+      <input type="tel" id="leadPhone" placeholder="Tu WhatsApp (ej: +56 9 1234 5678)">
+      <input type="text" id="leadDetail" placeholder="Cuéntanos más...">
+      <button onclick="submitLead()">Enviar mis datos →</button>
+    </div>
+    <div class="chat-success" id="chatSuccess">
+      <div class="chat-success-icon">✅</div>
+      <h4>¡Gracias!</h4>
+      <p>Te contactaremos en menos de 24 horas por WhatsApp.</p>
+    </div>
+    <div class="chatbot-input" id="chatInput">
+      <input type="text" id="chatInputField" placeholder="Escribe un mensaje..." onkeypress="if(event.key==='Enter')sendChat()">
+      <button onclick="sendChat()">➤</button>
+    </div>
+  </div>
+  <button class="chatbot-toggle" id="chatbotToggle" onclick="toggleChatbot()">🤖</button>
+</div>
+
+<script>
+let chatOpen=false,currentIntent=null,leadCaptured=false;
+function toggleChatbot(){
+  const w=document.getElementById('chatbotWindow');
+  chatOpen=!chatOpen;
+  w.classList.toggle('open',chatOpen);
+  if(chatOpen)document.getElementById('chatInputField').focus();
+}
+function addBotMessage(text,replies){
+  const c=document.getElementById('chatMessages');
+  const m=document.createElement('div');
+  m.className='chat-message bot';
+  let h='<div class="chat-bubble">'+text+'</div>';
+  if(replies&&replies.length){h+='<div class="chat-quick-replies>';replies.forEach(r=>{h+='<button class="quick-reply" onclick="chatQuickReply(\''+r.id+'\')">'+r.label+'</button>';});h+='</div>';}
+  m.innerHTML=h;c.appendChild(m);c.scrollTop=c.scrollHeight;
+}
+function addUserMessage(text){
+  const c=document.getElementById('chatMessages');
+  const m=document.createElement('div');
+  m.className='chat-message user';
+  m.innerHTML='<div class="chat-bubble">'+text+'</div>';
+  c.appendChild(m);c.scrollTop=c.scrollHeight;
+}
+function chatQuickReply(id){
+  const texts={comprar:'🚗 Quiero comprar un auto',vender:'💰 Quiero vender mi auto',info:'ℹ️ Más información'};
+  addUserMessage(texts[id]||id);
+  setTimeout(()=>{
+    if(id==='comprar'){currentIntent='comprar';addBotMessage('¡Genial! 🎉 Tenemos varios autos disponibles. ¿Qué tipo de auto buscas?',[{id:'sedan',label:'🚗 Sedán'},{id:'suv',label:'🚙 SUV'},{id:'camioneta',label:'🛻 Camioneta'},{id:'hatchback',label:'🚘 Hatchback'}]);}
+    else if(id==='vender'){currentIntent='vender';addBotMessage('¡Perfecto! Nos encantaría ayudarte. 📸 ¿Qué marca y modelo es?',[]);setTimeout(()=>{addBotMessage('Déjame tus datos y un asesor te contactará al toque. 👇',[]);showLeadForm();},1500);}
+    else if(id==='info'){addBotMessage('Somos Agencia 360, especialistas en consignación de autos en Santiago. Publicamos en todas las plataformas. Comisión 3-5% solo si vendemos. ¿Te interesa comprar o vender?',[{id:'comprar',label:'🚗 Comprar'},{id:'vender',label:'💰 Vender'}]);}
+    else if(['sedan','suv','camioneta','hatchback'].includes(id)){currentIntent='comprar_'+id;addBotMessage('¡Buena elección! Tenemos opciones de '+id+' disponibles. ¿Cuál es tu presupuesto aproximado?',[{id:'menos10',label:'Menos de $10M'},{id:'10a15',label:'$10M - $15M'},{id:'15a20',label:'$15M - $20M'},{id:'mas20',label:'Más de $20M'}]);}
+    else if(['menos10','10a15','15a20','mas20'].includes(id)){addBotMessage('¡Perfecto! 🎯 Voy a buscar las mejores opciones. Déjame tus datos y un asesor te contactará. 👇',[]);showLeadForm();}
+  },500);
+}
+function sendChat(){
+  const input=document.getElementById('chatInputField');
+  const text=input.value.trim();
+  if(!text)return;
+  addUserMessage(text);input.value='';
+  setTimeout(()=>{
+    const l=text.toLowerCase();
+    if(l.includes('comprar')||l.includes('busco')||l.includes('necesito auto')){currentIntent='comprar';addBotMessage('¡Genial! ¿Qué tipo de auto te interesa?',[{id:'sedan',label:'🚗 Sedán'},{id:'suv',label:'🚙 SUV'},{id:'camioneta',label:'🛻 Camioneta'},{id:'hatchback',label:'🚘 Hatchback'}]);}
+    else if(l.includes('vender')||l.includes('vendo')){currentIntent='vender';addBotMessage('¡Perfecto! Cuéntame más sobre tu auto y un asesor te contactará. 👇',[]);setTimeout(()=>showLeadForm(),1000);}
+    else if(l.includes('precio')||l.includes('cuanto')||l.includes('comision')){addBotMessage('Nuestra comisión es de 3-5% solo cuando se vende. Si no vendes, no pagas nada. ¿Quieres que un asesor te contacte?',[{id:'si_info',label:'Sí, contáctenme'},{id:'no_info',label:'No, gracias'}]);}
+    else if(l.includes('hola')||l.includes('buenas')){addBotMessage('¡Hola! 👋 Bienvenido a Agencia 360. ¿En qué te puedo ayudar?',[{id:'comprar',label:'🚗 Quiero comprar'},{id:'vender',label:'💰 Quiero vender'},{id:'info',label:'ℹ️ Más info'}]);}
+    else{addBotMessage('Entiendo. Déjame tus datos y un asesor te contactará por WhatsApp. 👇',[]);setTimeout(()=>showLeadForm(),1000);}
+  },600);
+}
+function showLeadForm(){
+  document.getElementById('leadForm').classList.add('active');
+  document.getElementById('leadDetail').placeholder=currentIntent==='vender'?'Marca, modelo, año de tu auto...':'Qué auto buscas, presupuesto...';
+}
+function submitLead(){
+  const name=document.getElementById('leadName').value.trim();
+  const phone=document.getElementById('leadPhone').value.trim();
+  const detail=document.getElementById('leadDetail').value.trim();
+  if(!name||!phone){alert('Por favor completa tu nombre y WhatsApp');return;}
+  const msg=encodeURIComponent('🔔 NUEVO LEAD - Agencia 360\n\nNombre: '+name+'\nWhatsApp: '+phone+'\nInterés: '+(currentIntent||'general')+'\nDetalle: '+(detail||'No especificado')+'\nFuente: Chatbot web');
+  document.getElementById('leadForm').classList.remove('active');
+  document.getElementById('chatInput').style.display='none';
+  document.getElementById('chatSuccess').classList.add('show');
+  window.open('https://wa.me/56952168754?text='+msg,'_blank');
+  leadCaptured=true;
+}
+setTimeout(()=>{if(!chatOpen&&!leadCaptured){toggleChatbot();setTimeout(()=>{addBotMessage('👋 ¡Oye! ¿Tienes alguna duda? Estoy aquí para ayudarte.',[]);},500);}},5000);
+</script>
+
 </body>
 </html>
