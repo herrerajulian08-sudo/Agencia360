@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agencia 360 | Autos en Consignación</title>
+<title>Chocados Herrera | Autos en Consignación</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -12,7 +12,6 @@
   --accent: #e94560;
   --gold: #f5a623;
   --dark: #0f0f1a;
-  --light: #f0f0f0;
   --card: #16213e;
   --text: #eaeaea;
   --text-dim: #8892a4;
@@ -25,7 +24,6 @@ body {
   line-height: 1.6;
 }
 
-/* NAVBAR */
 .navbar {
   position: fixed;
   top: 0;
@@ -89,7 +87,6 @@ body {
   cursor: pointer;
 }
 
-/* HERO */
 .hero {
   min-height: 100vh;
   display: flex;
@@ -216,7 +213,6 @@ body {
   letter-spacing: 1px;
 }
 
-/* SECTION STYLES */
 section { padding: 100px 30px; }
 
 .section-header {
@@ -237,7 +233,6 @@ section { padding: 100px 30px; }
   margin: 0 auto;
 }
 
-/* HOW IT WORKS */
 .how-it-works {
   background: var(--primary);
 }
@@ -287,7 +282,6 @@ section { padding: 100px 30px; }
   font-size: 0.95rem;
 }
 
-/* INVENTORY */
 .inventory { background: var(--dark); }
 
 .cars-grid {
@@ -350,7 +344,7 @@ section { padding: 100px 30px; }
 
 .car-specs {
   display: flex;
-  gap: 15px;
+  gap: 10px;
   margin-bottom: 20px;
   flex-wrap: wrap;
 }
@@ -367,13 +361,19 @@ section { padding: 100px 30px; }
   font-size: 1.8rem;
   font-weight: 800;
   color: var(--gold);
-  margin-bottom: 15px;
+  margin-bottom: 8px;
 }
 
 .car-price small {
   font-size: 0.85rem;
   color: var(--text-dim);
   font-weight: 400;
+}
+
+.car-location {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 15px;
 }
 
 .car-cta {
@@ -394,7 +394,6 @@ section { padding: 100px 30px; }
 
 .car-cta:hover { background: #d63851; }
 
-/* WHY US */
 .why-us { background: var(--primary); }
 
 .features {
@@ -436,7 +435,6 @@ section { padding: 100px 30px; }
   font-size: 0.9rem;
 }
 
-/* SELL YOUR CAR */
 .sell-car {
   background: linear-gradient(135deg, var(--accent), #c0392b);
   text-align: center;
@@ -470,7 +468,6 @@ section { padding: 100px 30px; }
 .sell-step h4 { font-size: 1rem; margin-bottom: 5px; }
 .sell-step p { font-size: 0.85rem; opacity: 0.8; }
 
-/* CONTACT */
 .contact { background: var(--dark); }
 
 .contact-container {
@@ -568,7 +565,6 @@ section { padding: 100px 30px; }
 
 .form-submit:hover { background: #d63851; }
 
-/* FOOTER */
 footer {
   background: var(--primary);
   padding: 40px 30px;
@@ -597,7 +593,6 @@ footer .social-links a {
 
 footer .social-links a:hover { color: var(--accent); }
 
-/* WHATSAPP FLOAT */
 .whatsapp-float {
   position: fixed;
   bottom: 30px;
@@ -625,7 +620,6 @@ footer .social-links a:hover { color: var(--accent); }
   50% { box-shadow: 0 5px 35px rgba(37,211,102,0.7); }
 }
 
-/* FILTER BAR */
 .filter-bar {
   display: flex;
   gap: 10px;
@@ -651,24 +645,18 @@ footer .social-links a:hover { color: var(--accent); }
   border-color: var(--accent);
 }
 
-/* RESPONSIVE */
 @media (max-width: 768px) {
   .nav-links { display: none; }
   .menu-btn { display: block; }
-
   .hero h1 { font-size: 2.2rem; }
   .hero p { font-size: 1rem; }
   .hero-stats { gap: 30px; }
   .stat-number { font-size: 1.8rem; }
-
   .contact-container { grid-template-columns: 1fr; }
-
   .section-header h2 { font-size: 1.8rem; }
-
   .sell-steps { gap: 20px; }
 }
 
-/* MOBILE NAV */
 .mobile-nav {
   display: none;
   position: fixed;
@@ -704,7 +692,6 @@ footer .social-links a:hover { color: var(--accent); }
   cursor: pointer;
 }
 
-/* TOAST NOTIFICATION */
 .toast {
   position: fixed;
   bottom: 100px;
@@ -725,467 +712,8 @@ footer .social-links a:hover { color: var(--accent); }
 
 .toast-title { font-weight: 700; margin-bottom: 4px; }
 .toast-msg { font-size: 0.9rem; color: var(--text-dim); }
-</style>
-</head>
-<body>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <a href="#" class="logo">Agencia<span>360</span></a>
-  <ul class="nav-links">
-    <li><a href="#autos">Autos</a></li>
-    <li><a href="#como-funciona">Cómo funciona</a></li>
-    <li><a href="#vender">Vende tu auto</a></li>
-    <li><a href="#contacto">Contacto</a></li>
-  </ul>
-  <a href="https://wa.me/56952168754?text=Hola!%20Me%20interesa%20un%20auto" class="nav-cta" target="_blank">WhatsApp</a>
-  <button class="menu-btn" onclick="toggleMenu()">☰</button>
-</nav>
-
-<!-- MOBILE NAV -->
-<div class="mobile-nav" id="mobileNav">
-  <button class="mobile-nav-close" onclick="toggleMenu()">✕</button>
-  <a href="#autos" onclick="toggleMenu()">Autos</a>
-  <a href="#como-funciona" onclick="toggleMenu()">Cómo funciona</a>
-  <a href="#vender" onclick="toggleMenu()">Vende tu auto</a>
-  <a href="#contacto" onclick="toggleMenu()">Contacto</a>
-  <a href="https://wa.me/56952168754?text=Hola!%20Me%20interesa%20un%20auto" target="_blank">WhatsApp</a>
-</div>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-content">
-    <div class="hero-badge">🚗 Autos en consignación en Santiago</div>
-    <h1>Tu auto vendido <span>en tiempo récord</span></h1>
-    <p>Nosotros vendemos tu auto. Tú solo cobras. Publicamos en todas las plataformas, manejamos las visitas y negociamos por ti.</p>
-    <div class="hero-buttons">
-      <a href="#autos" class="btn-primary">Ver autos disponibles</a>
-      <a href="#vender" class="btn-secondary">Quiero vender mi auto</a>
-    </div>
-    <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-number">15+</div>
-        <div class="stat-label">Autos activos</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number">3-5%</div>
-        <div class="stat-label">Comisión</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number">24h</div>
-        <div class="stat-label">Respuesta</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="how-it-works" id="como-funciona">
-  <div class="section-header">
-    <h2>¿Cómo funciona?</h2>
-    <p>Simple, rápido y sin complicaciones</p>
-  </div>
-  <div class="steps">
-    <div class="step">
-      <div class="step-number">1</div>
-      <h3>Publicamos tu auto</h3>
-      <p>Fotos profesionales + descripción optimizada en Marketplace, Instagram, TikTok y más.</p>
-    </div>
-    <div class="step">
-      <div class="step-number">2</div>
-      <h3>Atendemos compradores</h3>
-      <p>Respondemos mensajes, filtramos serios y coordinamos visitas por ti.</p>
-    </div>
-    <div class="step">
-      <div class="step-number">3</div>
-      <h3>Negociamos</h3>
-      <p>Maximizamos el precio y cerramos la venta. Tú solo apruebas.</p>
-    </div>
-    <div class="step">
-      <div class="step-number">4</div>
-      <h3>Cobras</h3>
-      <p>Comisión de 3-5% solo cuando se vende el auto. Si no vendes, no pagas.</p>
-    </div>
-  </div>
-</section>
-
-<!-- INVENTORY -->
-<section class="inventory" id="autos">
-  <div class="section-header">
-    <h2>Autos disponibles</h2>
-    <p>Inventario actualizado semanalmente</p>
-  </div>
-
-  <div class="filter-bar">
-    <button class="filter-btn active" onclick="filterCars('todos', this)">Todos</button>
-    <button class="filter-btn" onclick="filterCars('sedan', this)">Sedán</button>
-    <button class="filter-btn" onclick="filterCars('suv', this)">SUV</button>
-    <button class="filter-btn" onclick="filterCars('hatchback', this)">Hatchback</button>
-    <button class="filter-btn" onclick="filterCars('camioneta', this)">Camioneta</button>
-    <button class="filter-btn" onclick="filterCars('urgente', this)">🔥 Urgente</button>
-  </div>
-
-  <div class="cars-grid" id="carsGrid">
-
-    <div class="car-card" data-type="suv">
-      <div class="car-image">
-        🚙
-        <span class="car-badge">Destacado</span>
-      </div>
-      <div class="car-info">
-        <div class="car-title">Toyota RAV4 2020</div>
-        <div class="car-details">SUV | Automático | Gasolina</div>
-        <div class="car-specs">
-          <span class="spec">45.000 km</span>
-          <span class="spec">5 puertas</span>
-          <span class="spec">A/C dual</span>
-        </div>
-        <div class="car-price">$18.500.000 <small>CLP</small></div>
-        <button class="car-cta" onclick="contactar('Toyota RAV4 2020')">Quiero este auto →</button>
-      </div>
-    </div>
-
-    <div class="car-card" data-type="sedan">
-      <div class="car-image">
-        🚗
-        <span class="car-badge">Nuevo</span>
-      </div>
-      <div class="car-info">
-        <div class="car-title">Hyundai Elantra 2019</div>
-        <div class="car-details">Sedán | Automático | Gasolina</div>
-        <div class="car-specs">
-          <span class="spec">62.000 km</span>
-          <span class="spec">4 puertas</span>
-          <span class="spec">Cámara reversa</span>
-        </div>
-        <div class="car-price">$12.900.000 <small>CLP</small></div>
-        <button class="car-cta" onclick="contactar('Hyundai Elantra 2019')">Quiero este auto →</button>
-      </div>
-    </div>
-
-    <div class="car-card" data-type="hatchback">
-      <div class="car-image">
-        🚘
-      </div>
-      <div class="car-info">
-        <div class="car-title">Chevrolet Sail 2021</div>
-        <div class="car-details">Hatchback | Manual | Gasolina</div>
-        <div class="car-specs">
-          <span class="spec">35.000 km</span>
-          <span class="spec">5 puertas</span>
-          <span class="spec">Bluetooth</span>
-        </div>
-        <div class="car-price">$9.500.000 <small>CLP</small></div>
-        <button class="car-cta" onclick="contactar('Chevrolet Sail 2021')">Quiero este auto →</button>
-      </div>
-    </div>
-
-    <div class="car-card" data-type="camioneta">
-      <div class="car-image">
-        🛻
-        <span class="car-badge">🔥 Urgente</span>
-      </div>
-      <div class="car-info">
-        <div class="car-title">Mitsubishi L200 2018</div>
-        <div class="car-details">Camioneta | Manual | Diesel</div>
-        <div class="car-specs">
-          <span class="spec">85.000 km</span>
-          <span class="spec">4x4</span>
-          <span class="spec">Doble cabina</span>
-        </div>
-        <div class="car-price">$14.200.000 <small>CLP</small></div>
-        <button class="car-cta" onclick="contactar('Mitsubishi L200 2018')">Quiero este auto →</button>
-      </div>
-    </div>
-
-    <div class="car-card" data-type="sedan">
-      <div class="car-image">
-        🚗
-      </div>
-      <div class="car-info">
-        <div class="car-title">Nissan Versa 2022</div>
-        <div class="car-details">Sedán | Automático | Gasolina</div>
-        <div class="car-specs">
-          <span class="spec">28.000 km</span>
-          <span class="spec">4 puertas</span>
-          <span class="spec">Pantalla táctil</span>
-        </div>
-        <div class="car-price">$13.800.000 <small>CLP</small></div>
-        <button class="car-cta" onclick="contactar('Nissan Versa 2022')">Quiero este auto →</button>
-      </div>
-    </div>
-
-    <div class="car-card" data-type="suv">
-      <div class="car-image">
-        🚙
-        <span class="car-badge">🔥 Urgente</span>
-      </div>
-      <div class="car-info">
-        <div class="car-title">Kia Sportage 2020</div>
-        <div class="car-details">SUV | Automático | Gasolina</div>
-        <div class="car-specs">
-          <span class="spec">55.000 km</span>
-          <span class="spec">5 puertas</span>
-          <span class="spec">Sunroof</span>
-        </div>
-        <div class="car-price">$17.900.000 <small>CLP</small></div>
-        <button class="car-cta" onclick="contactar('Kia Sportage 2020')">Quiero este auto →</button>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- WHY US -->
-<section class="why-us">
-  <div class="section-header">
-    <h2>¿Por qué Agencia 360?</h2>
-    <p>No somos un portal más. Somos tu equipo de ventas.</p>
-  </div>
-  <div class="features">
-    <div class="feature">
-      <div class="feature-icon">📱</div>
-      <div>
-        <h3>Publicamos en todo Chile</h3>
-        <p>Facebook Marketplace, Instagram, TikTok, Yapo y más. Tu auto llega a miles de personas.</p>
-      </div>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">💬</div>
-      <div>
-        <h3>Respondemos por ti</h3>
-        <p>Atendemos todos los mensajes y filtramos compradores serios. Tú no pierdes tiempo.</p>
-      </div>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">🤝</div>
-      <div>
-        <h3>Negociamos por ti</h3>
-        <p>Sabemos cómo cerrar ventas. Maximizamos tu precio y manejamos las objeciones.</p>
-      </div>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">💰</div>
-      <div>
-        <h3>Solo cobramos si vendemos</h3>
-        <p>Comisión de 3-5% solo cuando se concreta la venta. Cero riesgo para ti.</p>
-      </div>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">⚡</div>
-      <div>
-        <h3>Respuesta en 24 horas</h3>
-        <p>Contacto rápido por WhatsApp. Sin esperas, sin formularios eternos.</p>
-      </div>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">🔒</div>
-      <div>
-        <h3>Proceso seguro</h3>
-        <p>Te acompañamos en la transferencia y revisión mecánica. Todo transparente.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SELL YOUR CAR -->
-<section class="sell-car" id="vender">
-  <div class="section-header">
-    <h2>Vende tu auto con nosotros</h2>
-    <p>Sin estrés, sin complicaciones. Nosotros hacemos todo el trabajo.</p>
-  </div>
-  <div class="sell-steps">
-    <div class="sell-step">
-      <div class="sell-step-icon">📸</div>
-      <h4>1. Envíanos fotos</h4>
-      <p>10-15 fotos de tu auto + ficha técnica</p>
-    </div>
-    <div class="sell-step">
-      <div class="sell-step-icon">📝</div>
-      <h4>2. Definimos precio</h4>
-      <p>Analizamos el mercado y fijamos precio competitivo</p>
-    </div>
-    <div class="sell-step">
-      <div class="sell-step-icon">📢</div>
-      <h4>3. Publicamos</h4>
-      <p>Tu auto visible en todas las plataformas</p>
-    </div>
-    <div class="sell-step">
-      <div class="sell-step-icon">✅</div>
-      <h4>4. Vendemos</h4>
-      <p>Negociamos, cerramos y tú cobras</p>
-    </div>
-  </div>
-  <a href="https://wa.me/56952168754?text=Hola!%20Quiero%20vender%20mi%20auto%20con%20ustedes" class="btn-primary" target="_blank" style="background:white; color:var(--accent);">
-    Quiero consignar mi auto →
-  </a>
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contacto">
-  <div class="section-header">
-    <h2>Contáctanos</h2>
-    <p>Responde en menos de 24 horas</p>
-  </div>
-  <div class="contact-container">
-    <div class="contact-info">
-      <h3>¿Tienes preguntas?</h3>
-      <p style="color: var(--text-dim); margin-bottom: 30px;">Escríbenos por WhatsApp para atención inmediata o déjanos un mensaje.</p>
-
-      <div class="contact-item">
-        <div class="contact-item-icon">📱</div>
-        <div>
-          <strong>WhatsApp</strong><br>
-          <a href="https://wa.me/56952168754" target="_blank">+56 9 5216 8754</a>
-        </div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-item-icon">📸</div>
-        <div>
-          <strong>Instagram</strong><br>
-          <a href="https://instagram.com/agencia360" target="_blank">@agencia360</a>
-        </div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-item-icon">🎵</div>
-        <div>
-          <strong>TikTok</strong><br>
-          <a href="https://tiktok.com/@chocadosherrera" target="_blank">@chocadosherrera</a>
-        </div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-item-icon">📍</div>
-        <div>
-          <strong>Ubicación</strong><br>
-          <span style="color: var(--text-dim);">Santiago, Chile</span>
-        </div>
-      </div>
-    </div>
-
-    <form class="contact-form" id="contactForm" onsubmit="enviarForm(event)">
-      <div class="form-group">
-        <label>Nombre</label>
-        <input type="text" id="nombre" placeholder="Tu nombre" required>
-      </div>
-      <div class="form-group">
-        <label>Teléfono / WhatsApp</label>
-        <input type="tel" id="telefono" placeholder="+56 9 XXXX XXXX" required>
-      </div>
-      <div class="form-group">
-        <label>¿Qué necesitas?</label>
-        <select id="motivo">
-          <option value="comprar">Quiero comprar un auto</option>
-          <option value="vender">Quiero vender mi auto</option>
-          <option value="info">Más información</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Mensaje</label>
-        <textarea id="mensaje" placeholder="Cuéntanos qué auto buscas o quieres vender..."></textarea>
-      </div>
-      <button type="submit" class="form-submit">Enviar mensaje →</button>
-    </form>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="social-links">
-    <a href="https://wa.me/56952168754" target="_blank">📱</a>
-    <a href="https://instagram.com/agencia360" target="_blank">📸</a>
-    <a href="https://tiktok.com/@chocadosherrera" target="_blank">🎵</a>
-  </div>
-  <p>© 2026 Agencia 360. Autos en consignación en Santiago, Chile.</p>
-  <p style="margin-top: 5px;">Todos los derechos reservados.</p>
-</footer>
-
-<!-- WHATSAPP FLOAT -->
-<a href="https://wa.me/56952168754?text=Hola!%20Vi%20la%20página%20web" class="whatsapp-float" target="_blank" title="Escríbenos por WhatsApp">
-  💬
-</a>
-
-<!-- TOAST -->
-<div class="toast" id="toast">
-  <div class="toast-title" id="toastTitle">¡Listo!</div>
-  <div class="toast-msg" id="toastMsg">Mensaje enviado correctamente.</div>
-</div>
-
-<script>
-// Mobile menu toggle
-function toggleMenu() {
-  document.getElementById('mobileNav').classList.toggle('active');
-}
-
-// Filter cars
-function filterCars(type, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-
-  document.querySelectorAll('.car-card').forEach(card => {
-    if (type === 'todos') {
-      card.style.display = 'block';
-    } else if (type === 'urgente') {
-      const badge = card.querySelector('.car-badge');
-      card.style.display = badge && badge.textContent.includes('Urgente') ? 'block' : 'none';
-    } else {
-      card.style.display = card.dataset.type === type ? 'block' : 'none';
-    }
-  });
-}
-
-// Contactar auto
-function contactar(auto) {
-  const msg = encodeURIComponent(`Hola! Me interesa el ${auto} que vi en la página web. ¿Está disponible?`);
-  window.open(`https://wa.me/56952168754?text=${msg}`, '_blank');
-}
-
-// Enviar formulario
-function enviarForm(e) {
-  e.preventDefault();
-  const nombre = document.getElementById('nombre').value;
-  const telefono = document.getElementById('telefono').value;
-  const motivo = document.getElementById('motivo').value;
-  const mensaje = document.getElementById('mensaje').value;
-
-  const motivoText = motivo === 'comprar' ? 'Quiero comprar un auto' : motivo === 'vender' ? 'Quiero vender mi auto' : 'Más información';
-
-  const texto = encodeURIComponent(
-    `Hola! Soy ${nombre}\n` +
-    `Tel: ${telefono}\n` +
-    `Motivo: ${motivoText}\n` +
-    `${mensaje}`
-  );
-
-  window.open(`https://wa.me/56952168754?text=${texto}`, '_blank');
-
-  showToast('¡Mensaje listo!', 'Se abrirá WhatsApp para enviar tu mensaje.');
-  document.getElementById('contactForm').reset();
-}
-
-// Toast notification
-function showToast(title, msg) {
-  document.getElementById('toastTitle').textContent = title;
-  document.getElementById('toastMsg').textContent = msg;
-  document.getElementById('toast').classList.add('show');
-  setTimeout(() => {
-    document.getElementById('toast').classList.remove('show');
-  }, 4000);
-}
-
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-});
-</script>
-
-<!-- CHATBOT LEAD CAPTURE -->
-<style>
+/* CHATBOT */
 .chatbot-container{position:fixed;bottom:100px;right:30px;z-index:998}
 .chatbot-toggle{width:60px;height:60px;background:linear-gradient(135deg,var(--accent),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;box-shadow:0 5px 25px rgba(233,69,96,.4);transition:transform .3s;border:none;color:#fff}
 .chatbot-toggle:hover{transform:scale(1.1)}
@@ -1222,16 +750,399 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 .chat-success p{color:var(--text-dim);font-size:.85rem}
 @media(max-width:480px){.chatbot-window{width:calc(100vw - 60px);right:-10px}.chatbot-container{right:20px;bottom:90px}}
 </style>
+</head>
+<body>
 
+<nav class="navbar">
+  <a href="#" class="logo">Chocados<span>Herrera</span></a>
+  <ul class="nav-links">
+    <li><a href="#autos">Autos</a></li>
+    <li><a href="#como-funciona">Cómo funciona</a></li>
+    <li><a href="#vender">Vende tu auto</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="https://wa.me/56952168754?text=Hola!%20Me%20interesa%20un%20auto" class="nav-cta" target="_blank">WhatsApp</a>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="toggleMenu()">✕</button>
+  <a href="#autos" onclick="toggleMenu()">Autos</a>
+  <a href="#como-funciona" onclick="toggleMenu()">Cómo funciona</a>
+  <a href="#vender" onclick="toggleMenu()">Vende tu auto</a>
+  <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+  <a href="https://wa.me/56952168754?text=Hola!%20Me%20interesa%20un%20auto" target="_blank">WhatsApp</a>
+</div>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🚗 Autos en consignación | Sur de Chile y Santiago</div>
+    <h1>Autos verificados, <span>precios reales</span></h1>
+    <p>Compra y venta de autos usados en Pucón, Villarrica, Valdivia y Santiago. Todos nuestros vehículos están revisados y con papeles al día.</p>
+    <div class="hero-buttons">
+      <a href="#autos" class="btn-primary">Ver autos disponibles</a>
+      <a href="#vender" class="btn-secondary">Quiero vender mi auto</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number">11</div>
+        <div class="stat-label">Autos activos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">3-5%</div>
+        <div class="stat-label">Comisión</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">24h</div>
+        <div class="stat-label">Respuesta</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-it-works" id="como-funciona">
+  <div class="section-header">
+    <h2>¿Cómo funciona?</h2>
+    <p>Simple, rápido y sin complicaciones</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <h3>Publicamos tu auto</h3>
+      <p>Fotos profesionales + descripción optimizada en Marketplace, Instagram, TikTok y más.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">2</div>
+      <h3>Atendemos compradores</h3>
+      <p>Respondemos mensajes, filtramos serios y coordinamos visitas por ti.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">3</div>
+      <h3>Negociamos</h3>
+      <p>Maximizamos el precio y cerramos la venta. Tú solo apruebas.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">4</div>
+      <h3>Cobras</h3>
+      <p>Comisión de 3-5% solo cuando se vende. Si no vendes, no pagas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="inventory" id="autos">
+  <div class="section-header">
+    <h2>Autos disponibles</h2>
+    <p>Inventario actualizado | Pucón, Villarrica, Valdivia y Santiago</p>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCars('todos', this)">Todos</button>
+    <button class="filter-btn" onclick="filterCars('sedan', this)">Sedán</button>
+    <button class="filter-btn" onclick="filterCars('suv', this)">SUV</button>
+    <button class="filter-btn" onclick="filterCars('hatchback', this)">Hatchback</button>
+    <button class="filter-btn" onclick="filterCars('camioneta', this)">Camioneta</button>
+    <button class="filter-btn" onclick="filterCars('furgon', this)">Furgón</button>
+  </div>
+  <div class="cars-grid" id="carsGrid">
+
+    <div class="car-card" data-type="sedan">
+      <div class="car-image">🚗<span class="car-badge">Oportunidad</span></div>
+      <div class="car-info">
+        <div class="car-title">Toyota Yaris 2017 Automático</div>
+        <div class="car-details">Sedán | Automático | Gasolina 1.5</div>
+        <div class="car-specs">
+          <span class="spec">300.000 km</span>
+          <span class="spec">Automático</span>
+          <span class="spec">Gasolina</span>
+        </div>
+        <div class="car-price">$4.800.000 <small>CLP</small></div>
+        <div class="car-location">📍 Precio conversable</div>
+        <button class="car-cta" onclick="contactar('Toyota Yaris 2017')">Quiero este auto →</button>
+      </div>
+    </div>
+
+    <div class="car-card" data-type="suv">
+      <div class="car-image">🚙<span class="car-badge">4x4</span></div>
+      <div class="car-info">
+        <div class="car-title">Toyota RAV4 2011 Automática 4x4</div>
+        <div class="car-details">SUV | Automático | Gasolina 2.4</div>
+        <div class="car-specs">
+          <span class="spec">224.000 km</span>
+          <span class="spec">4x4</span>
+          <span class="spec">Automático</span>
+        </div>
+        <div class="car-price">$7.900.000 <small>CLP</small></div>
+        <div class="car-location">📍 Pucón | Precio conversable</div>
+        <button class="car-cta" onclick="contactar('Toyota RAV4 2011')">Quiero este auto →</button>
+      </div>
+    </div>
+
+    <div class="car-card" data-type="sedan">
+      <div class="car-image">🚗</div>
+      <div class="car-info">
+        <div class="car-title">Honda Civic 2013 Automático</div>
+        <div class="car-details">Sedán | Automático | Gasolina 1.8</div>
+        <div class="car-specs">
+          <span class="spec">162.000 km</span>
+          <span class="spec">Sin choques</span>
+          <span class="spec">Mantenciones al día</span>
+        </div>
+        <div class="car-price">$7.400.000 <small>CLP</small></div>
+        <div class="car-location">📍 Pucón | Precio conversable</div>
+        <button class="car-cta" onclick="contactar('Honda Civic 2013')">Quiero este auto →</button>
+      </div>
+    </div>
+
+    <div class="car-card" data-type="camioneta">
+      <div class="car-image">🛻<span class="car-badge">Destacado</span></div>
+      <div class="car-info">
+        <div class="car-title">Great Wall Wingle 2020</div>
+        <div class="car-details">Camioneta | Manual | Diesel</div>
+        <div class="car-specs">
+          <span class="spec">148.300 km</span>
+          <span class="spec">Manual</span>
+          <span class="spec">Muy buen estado</span>
+        </div>
+        <div class="car-price">$8.900.000 <small>CLP</small></div>
+        <div class="car-location">📍 Villarrica | Precio conversable</div>
+        <button class="car-cta" onclick="contactar('Great Wall Wingle 2020')">Quiero este auto →</button>
+      </div>
+    </div>
+
+    <div class="car-card" data-type="sedan">
+      <div class="car-image">🚗</div>
+      <div class="car-info">
+        <div class="car-title">Citroën C-Elysée 2015 Full</div>
+        <div class="car-details">Sedán | Manual | Gasolina 1.6</div>
+        <div class="car-specs">
+          <span class="spec">Full equipo</span>
+          <span class="spec">Sin multas</span>
+          <span class="spec">Motor impecable</span>
+        </div>
+        <div class="car-price">$4.800.000 <small>CLP</small></div>
+        <div class="car-location">📍 Villarrica | Facilidades de pago</div>
+        <button class="car-cta" onclick="contactar('Citroën C-Elysée 2015')">Quiero este auto →</button>
+      </div>
+    </div>
+
+    <div class="car-card" data-type="sedan">
+      <div class="car-image">🚗<span class="car-badge">Económico</span></div>
+      <div class="car-info">
+        <div class="car-title">Chevrolet Sail 2011</div>
+        <div class="car-details">Sedán | Manual | Gasolina 1.4</div>
+        <div class="car-specs">
+          <span class="spec">136.000 km</span>
+          <span class="spec">Sin multas</span>
+          <span class="spec">Económico</span>
+        </div>
+        <div class="car-price">$3.650.000 <small>CLP</small></div>
+        <div class="car-location">📍 Precio conversable</div>
+        <button class="car-cta" onclick="contactar('Chevrolet Sail 2011')">Quiero este auto →</button>
+      </div>
+    </div>
+
+    <div class="car-card" data-type="furgon">
+      <div class="car-image">🚐<span class="car-badge">Trabajo</span></div>
+      <div class="car-info">
+        <div class="car-title">Hyundai H100 Furgón Diesel</div>
+        <div class="car-details">Furgón | Manual | Diesel</div>
+        <div class="car-specs">
+          <span class="spec">260.000 km</span>
+          <span class="spec">Neumáticos 85%</span>
+          <span class="spec">Mantenciones al día</span>
+        </div>
+        <div class="car-price">$4.100.000 <small>CLP</small></div>
+        <div class="car-location">📍 Ideal para trabajo</div>
+        <button class="car-cta" onclick="contactar('Hyundai H100 Furgón')">Quiero este auto →</button>
+      </div>
+    </div>
+
+    <div class="car-card" data-type="sedan">
+      <div class="car-image">🚗<span class="car-badge">Full equipo</span></div>
+      <div class="car-info">
+        <div class="car-title">Mitsubishi Lancer RT 2017</div>
+        <div class="car-details">Sedán | Manual | Gasolina 1.6</div>
+        <div class="car-specs">
+          <span class="spec">177.000 km</span>
+          <span class="spec">RT Full equipo</span>
+          <span class="spec">Mantenciones al día</span>
+        </div>
+        <div class="car-price">$8.300.000 <small>CLP</small></div>
+        <div class="car-location">📍 Pucón | Precio conversable</div>
+        <button class="car-cta" onclick="contactar('Mitsubishi Lancer 2017')">Quiero este auto →</button>
+      </div>
+    </div>
+
+    <div class="car-card" data-type="sedan">
+      <div class="car-image">🚗<span class="car-badge">Oportunidad</span></div>
+      <div class="car-info">
+        <div class="car-title">Chevrolet Onix 2017 Full</div>
+        <div class="car-details">Sedán | Manual | Gasolina 1.4</div>
+        <div class="car-specs">
+          <span class="spec">Full equipo</span>
+          <span class="spec">Cámara retroceso</span>
+          <span class="spec">CarPlay</span>
+        </div>
+        <div class="car-price">$6.600.000 <small>CLP</small></div>
+        <div class="car-location">📍 Villarrica | Ver en Sodimac</div>
+        <button class="car-cta" onclick="contactar('Chevrolet Onix 2017')">Quiero este auto →</button>
+      </div>
+    </div>
+
+    <div class="car-card" data-type="sedan">
+      <div class="car-image">🚗</div>
+      <div class="car-info">
+        <div class="car-title">Hyundai Accent 1.4 Full 2015</div>
+        <div class="car-details">Sedán | Manual | Gasolina 1.4</div>
+        <div class="car-specs">
+          <span class="spec">161.000 km</span>
+          <span class="spec">Uso familiar</span>
+          <span class="spec">2 copias de llaves</span>
+        </div>
+        <div class="car-price">$6.800.000 <small>CLP</small></div>
+        <div class="car-location">📍 Santiago | Precio conversable</div>
+        <button class="car-cta" onclick="contactar('Hyundai Accent 2015')">Quiero este auto →</button>
+      </div>
+    </div>
+
+    <div class="car-card" data-type="hatchback">
+      <div class="car-image">🚘<span class="car-badge">Económico</span></div>
+      <div class="car-info">
+        <div class="car-title">Hyundai Accent Hatchback 2017</div>
+        <div class="car-details">Hatchback | Manual | Gasolina</div>
+        <div class="car-specs">
+          <span class="spec">127.000 km</span>
+          <span class="spec">Radio Android</span>
+          <span class="spec">Llantas nuevas</span>
+        </div>
+        <div class="car-price">$7.300.000 <small>CLP</small></div>
+        <div class="car-location">📍 Valdivia</div>
+        <button class="car-cta" onclick="contactar('Hyundai Accent Hatchback 2017')">Quiero este auto →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="why-us">
+  <div class="section-header">
+    <h2>¿Por qué Chocados Herrera?</h2>
+    <p>No somos un portal más. Somos tu equipo de ventas.</p>
+  </div>
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">📱</div>
+      <div><h3>Publicamos en todo Chile</h3><p>Facebook Marketplace, Instagram, TikTok, Yapo y más.</p></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💬</div>
+      <div><h3>Respondemos por ti</h3><p>Atendemos todos los mensajes y filtramos compradores serios.</p></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🤝</div>
+      <div><h3>Negociamos por ti</h3><p>Sabemos cómo cerrar ventas. Maximizamos tu precio.</p></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💰</div>
+      <div><h3>Solo cobramos si vendemos</h3><p>Comisión de 3-5% solo cuando se concreta la venta.</p></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <div><h3>Respuesta en 24 horas</h3><p>Contacto rápido por WhatsApp. Sin esperas.</p></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🔒</div>
+      <div><h3>Proceso seguro</h3><p>Te acompañamos en la transferencia y revisión mecánica.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sell-car" id="vender">
+  <div class="section-header">
+    <h2>Vende tu auto con nosotros</h2>
+    <p>Sin estrés, sin complicaciones. Nosotros hacemos todo el trabajo.</p>
+  </div>
+  <div class="sell-steps">
+    <div class="sell-step">
+      <div class="sell-step-icon">📸</div>
+      <h4>1. Envíanos fotos</h4>
+      <p>10-15 fotos de tu auto + ficha técnica</p>
+    </div>
+    <div class="sell-step">
+      <div class="sell-step-icon">📝</div>
+      <h4>2. Definimos precio</h4>
+      <p>Analizamos el mercado y fijamos precio competitivo</p>
+    </div>
+    <div class="sell-step">
+      <div class="sell-step-icon">📢</div>
+      <h4>3. Publicamos</h4>
+      <p>Tu auto visible en todas las plataformas</p>
+    </div>
+    <div class="sell-step">
+      <div class="sell-step-icon">✅</div>
+      <h4>4. Vendemos</h4>
+      <p>Negociamos, cerramos y tú cobras</p>
+    </div>
+  </div>
+  <a href="https://wa.me/56952168754?text=Hola!%20Quiero%20vender%20mi%20auto" class="btn-primary" target="_blank" style="background:white;color:var(--accent);">Quiero consignar mi auto →</a>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="section-header">
+    <h2>Contáctanos</h2>
+    <p>Responde en menos de 24 horas</p>
+  </div>
+  <div class="contact-container">
+    <div class="contact-info">
+      <h3>¿Tienes preguntas?</h3>
+      <p style="color:var(--text-dim);margin-bottom:30px;">Escríbenos por WhatsApp para atención inmediata.</p>
+      <div class="contact-item">
+        <div class="contact-item-icon">📱</div>
+        <div><strong>WhatsApp</strong><br><a href="https://wa.me/56952168754" target="_blank">+56 9 5216 8754</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📸</div>
+        <div><strong>Instagram</strong><br><a href="https://instagram.com/chocadosherrera" target="_blank">@chocadosherrera</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🎵</div>
+        <div><strong>TikTok</strong><br><a href="https://tiktok.com/@chocadosherrera" target="_blank">@chocadosherrera</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div><strong>Ubicación</strong><br><span style="color:var(--text-dim);">Pucón, Villarrica, Valdivia y Santiago</span></div>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm" onsubmit="enviarForm(event)">
+      <div class="form-group"><label>Nombre</label><input type="text" id="nombre" placeholder="Tu nombre" required></div>
+      <div class="form-group"><label>Teléfono / WhatsApp</label><input type="tel" id="telefono" placeholder="+56 9 XXXX XXXX" required></div>
+      <div class="form-group"><label>¿Qué necesitas?</label><select id="motivo"><option value="comprar">Quiero comprar un auto</option><option value="vender">Quiero vender mi auto</option><option value="info">Más información</option></select></div>
+      <div class="form-group"><label>Mensaje</label><textarea id="mensaje" placeholder="Cuéntanos qué auto buscas o quieres vender..."></textarea></div>
+      <button type="submit" class="form-submit">Enviar mensaje →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="social-links">
+    <a href="https://wa.me/56952168754" target="_blank">📱</a>
+    <a href="https://instagram.com/chocadosherrera" target="_blank">📸</a>
+    <a href="https://tiktok.com/@chocadosherrera" target="_blank">🎵</a>
+  </div>
+  <p>© 2026 Chocados Herrera. Autos en consignación en el sur de Chile y Santiago.</p>
+</footer>
+
+<a href="https://wa.me/56952168754?text=Hola!%20Vi%20la%20página%20web" class="whatsapp-float" target="_blank">💬</a>
+
+<!-- CHATBOT -->
 <div class="chatbot-container" id="chatbotContainer">
   <div class="chatbot-window" id="chatbotWindow">
     <div class="chatbot-header">
-      <h4>🤖 Asistente Agencia 360</h4>
+      <h4>🤖 Asistente Chocados Herrera</h4>
       <p>Te ayudo a encontrar tu auto o vender el tuyo</p>
     </div>
     <div class="chatbot-messages" id="chatMessages">
       <div class="chat-message bot">
-        <div class="chat-bubble">¡Hola! 👋 Bienvenido a Agencia 360. ¿En qué te puedo ayudar?</div>
+        <div class="chat-bubble">¡Hola! 👋 Bienvenido a Chocados Herrera. ¿En qué te puedo ayudar?</div>
         <div class="chat-quick-replies">
           <button class="quick-reply" onclick="chatQuickReply('comprar')">🚗 Quiero comprar un auto</button>
           <button class="quick-reply" onclick="chatQuickReply('vender')">💰 Quiero vender mi auto</button>
@@ -1258,7 +1169,50 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   <button class="chatbot-toggle" id="chatbotToggle" onclick="toggleChatbot()">🤖</button>
 </div>
 
+<div class="toast" id="toast">
+  <div class="toast-title" id="toastTitle">¡Listo!</div>
+  <div class="toast-msg" id="toastMsg">Mensaje enviado correctamente.</div>
+</div>
+
 <script>
+function toggleMenu() {
+  document.getElementById('mobileNav').classList.toggle('active');
+}
+
+function filterCars(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.car-card').forEach(card => {
+    card.style.display = (type === 'todos' || card.dataset.type === type) ? 'block' : 'none';
+  });
+}
+
+function contactar(auto) {
+  const msg = encodeURIComponent(`Hola! Me interesa el ${auto} que vi en la página web. ¿Está disponible?`);
+  window.open(`https://wa.me/56952168754?text=${msg}`, '_blank');
+}
+
+function enviarForm(e) {
+  e.preventDefault();
+  const nombre = document.getElementById('nombre').value;
+  const telefono = document.getElementById('telefono').value;
+  const motivo = document.getElementById('motivo').value;
+  const mensaje = document.getElementById('mensaje').value;
+  const motivoText = motivo === 'comprar' ? 'Quiero comprar un auto' : motivo === 'vender' ? 'Quiero vender mi auto' : 'Más información';
+  const texto = encodeURIComponent(`Hola! Soy ${nombre}\nTel: ${telefono}\nMotivo: ${motivoText}\n${mensaje}`);
+  window.open(`https://wa.me/56952168754?text=${texto}`, '_blank');
+  showToast('¡Mensaje listo!', 'Se abrirá WhatsApp para enviar tu mensaje.');
+  document.getElementById('contactForm').reset();
+}
+
+function showToast(title, msg) {
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastMsg').textContent = msg;
+  document.getElementById('toast').classList.add('show');
+  setTimeout(() => { document.getElementById('toast').classList.remove('show'); }, 4000);
+}
+
+// Chatbot
 let chatOpen=false,currentIntent=null,leadCaptured=false;
 function toggleChatbot(){
   const w=document.getElementById('chatbotWindow');
@@ -1271,7 +1225,7 @@ function addBotMessage(text,replies){
   const m=document.createElement('div');
   m.className='chat-message bot';
   let h='<div class="chat-bubble">'+text+'</div>';
-  if(replies&&replies.length){h+='<div class="chat-quick-replies>';replies.forEach(r=>{h+='<button class="quick-reply" onclick="chatQuickReply(\''+r.id+'\')">'+r.label+'</button>';});h+='</div>';}
+  if(replies&&replies.length){h+='<div class="chat-quick-replies">';replies.forEach(r=>{h+='<button class="quick-reply" onclick="chatQuickReply(\''+r.id+'\')">'+r.label+'</button>';});h+='</div>';}
   m.innerHTML=h;c.appendChild(m);c.scrollTop=c.scrollHeight;
 }
 function addUserMessage(text){
@@ -1285,11 +1239,11 @@ function chatQuickReply(id){
   const texts={comprar:'🚗 Quiero comprar un auto',vender:'💰 Quiero vender mi auto',info:'ℹ️ Más información'};
   addUserMessage(texts[id]||id);
   setTimeout(()=>{
-    if(id==='comprar'){currentIntent='comprar';addBotMessage('¡Genial! 🎉 Tenemos varios autos disponibles. ¿Qué tipo de auto buscas?',[{id:'sedan',label:'🚗 Sedán'},{id:'suv',label:'🚙 SUV'},{id:'camioneta',label:'🛻 Camioneta'},{id:'hatchback',label:'🚘 Hatchback'}]);}
-    else if(id==='vender'){currentIntent='vender';addBotMessage('¡Perfecto! Nos encantaría ayudarte. 📸 ¿Qué marca y modelo es?',[]);setTimeout(()=>{addBotMessage('Déjame tus datos y un asesor te contactará al toque. 👇',[]);showLeadForm();},1500);}
-    else if(id==='info'){addBotMessage('Somos Agencia 360, especialistas en consignación de autos en Santiago. Publicamos en todas las plataformas. Comisión 3-5% solo si vendemos. ¿Te interesa comprar o vender?',[{id:'comprar',label:'🚗 Comprar'},{id:'vender',label:'💰 Vender'}]);}
-    else if(['sedan','suv','camioneta','hatchback'].includes(id)){currentIntent='comprar_'+id;addBotMessage('¡Buena elección! Tenemos opciones de '+id+' disponibles. ¿Cuál es tu presupuesto aproximado?',[{id:'menos10',label:'Menos de $10M'},{id:'10a15',label:'$10M - $15M'},{id:'15a20',label:'$15M - $20M'},{id:'mas20',label:'Más de $20M'}]);}
-    else if(['menos10','10a15','15a20','mas20'].includes(id)){addBotMessage('¡Perfecto! 🎯 Voy a buscar las mejores opciones. Déjame tus datos y un asesor te contactará. 👇',[]);showLeadForm();}
+    if(id==='comprar'){currentIntent='comprar';addBotMessage('¡Genial! 🎉 Tenemos 11 autos disponibles. ¿Qué tipo de auto buscas?',[{id:'sedan',label:'🚗 Sedán'},{id:'suv',label:'🚙 SUV'},{id:'hatchback',label:'🚘 Hatchback'},{id:'camioneta',label:'🛻 Camioneta'},{id:'furgon',label:'🚐 Furgón'}]);}
+    else if(id==='vender'){currentIntent='vender';addBotMessage('¡Perfecto! Nos encantaría ayudarte. 📸 ¿Qué marca y modelo es tu auto?',[]);setTimeout(()=>{addBotMessage('Déjame tus datos y un asesor te contactará al toque. 👇',[]);showLeadForm();},1500);}
+    else if(id==='info'){addBotMessage('Somos Chocados Herrera, especialistas en compra y venta de autos en el sur de Chile y Santiago. Publicamos en todas las plataformas. Comisión 3-5% solo si vendemos. ¿Te interesa comprar o vender?',[{id:'comprar',label:'🚗 Comprar'},{id:'vender',label:'💰 Vender'}]);}
+    else if(['sedan','suv','hatchback','camioneta','furgon'].includes(id)){currentIntent='comprar_'+id;addBotMessage('¡Buena elección! Tenemos opciones de '+id+' disponibles. ¿Cuál es tu presupuesto aproximado?',[{id:'menos5',label:'Menos de $5M'},{id:'5a7',label:'$5M - $7M'},{id:'7a9',label:'$7M - $9M'},{id:'mas9',label:'Más de $9M'}]);}
+    else if(['menos5','5a7','7a9','mas9'].includes(id)){addBotMessage('¡Perfecto! 🎯 Voy a buscar las mejores opciones para ti. Déjame tus datos y un asesor te contactará. 👇',[]);showLeadForm();}
   },500);
 }
 function sendChat(){
@@ -1299,10 +1253,10 @@ function sendChat(){
   addUserMessage(text);input.value='';
   setTimeout(()=>{
     const l=text.toLowerCase();
-    if(l.includes('comprar')||l.includes('busco')||l.includes('necesito auto')){currentIntent='comprar';addBotMessage('¡Genial! ¿Qué tipo de auto te interesa?',[{id:'sedan',label:'🚗 Sedán'},{id:'suv',label:'🚙 SUV'},{id:'camioneta',label:'🛻 Camioneta'},{id:'hatchback',label:'🚘 Hatchback'}]);}
+    if(l.includes('comprar')||l.includes('busco')||l.includes('necesito auto')){currentIntent='comprar';addBotMessage('¡Genial! ¿Qué tipo de auto te interesa?',[{id:'sedan',label:'🚗 Sedán'},{id:'suv',label:'🚙 SUV'},{id:'hatchback',label:'🚘 Hatchback'},{id:'camioneta',label:'🛻 Camioneta'},{id:'furgon',label:'🚐 Furgón'}]);}
     else if(l.includes('vender')||l.includes('vendo')){currentIntent='vender';addBotMessage('¡Perfecto! Cuéntame más sobre tu auto y un asesor te contactará. 👇',[]);setTimeout(()=>showLeadForm(),1000);}
     else if(l.includes('precio')||l.includes('cuanto')||l.includes('comision')){addBotMessage('Nuestra comisión es de 3-5% solo cuando se vende. Si no vendes, no pagas nada. ¿Quieres que un asesor te contacte?',[{id:'si_info',label:'Sí, contáctenme'},{id:'no_info',label:'No, gracias'}]);}
-    else if(l.includes('hola')||l.includes('buenas')){addBotMessage('¡Hola! 👋 Bienvenido a Agencia 360. ¿En qué te puedo ayudar?',[{id:'comprar',label:'🚗 Quiero comprar'},{id:'vender',label:'💰 Quiero vender'},{id:'info',label:'ℹ️ Más info'}]);}
+    else if(l.includes('hola')||l.includes('buenas')){addBotMessage('¡Hola! 👋 Bienvenido a Chocados Herrera. ¿En qué te puedo ayudar?',[{id:'comprar',label:'🚗 Quiero comprar'},{id:'vender',label:'💰 Quiero vender'},{id:'info',label:'ℹ️ Más info'}]);}
     else{addBotMessage('Entiendo. Déjame tus datos y un asesor te contactará por WhatsApp. 👇',[]);setTimeout(()=>showLeadForm(),1000);}
   },600);
 }
@@ -1315,7 +1269,7 @@ function submitLead(){
   const phone=document.getElementById('leadPhone').value.trim();
   const detail=document.getElementById('leadDetail').value.trim();
   if(!name||!phone){alert('Por favor completa tu nombre y WhatsApp');return;}
-  const msg=encodeURIComponent('🔔 NUEVO LEAD - Agencia 360\n\nNombre: '+name+'\nWhatsApp: '+phone+'\nInterés: '+(currentIntent||'general')+'\nDetalle: '+(detail||'No especificado')+'\nFuente: Chatbot web');
+  const msg=encodeURIComponent('🔔 NUEVO LEAD - Chocados Herrera\n\nNombre: '+name+'\nWhatsApp: '+phone+'\nInterés: '+(currentIntent||'general')+'\nDetalle: '+(detail||'No especificado')+'\nFuente: Chatbot web');
   document.getElementById('leadForm').classList.remove('active');
   document.getElementById('chatInput').style.display='none';
   document.getElementById('chatSuccess').classList.add('show');
@@ -1323,6 +1277,14 @@ function submitLead(){
   leadCaptured=true;
 }
 setTimeout(()=>{if(!chatOpen&&!leadCaptured){toggleChatbot();setTimeout(()=>{addBotMessage('👋 ¡Oye! ¿Tienes alguna duda? Estoy aquí para ayudarte.',[]);},500);}},5000);
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
 </script>
 
 </body>
